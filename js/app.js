@@ -169,6 +169,8 @@
       tile.type = 'button';
       tile.id = `explore-tile-${color.id}`;
       tile.className = 'color-tile';
+      tile.dataset.pal = color.id;
+      tile.style.setProperty('--pal-color', color.hex);
       tile.setAttribute('role', 'listitem');
       tile.setAttribute('aria-label', `Learn the color ${color.name}`);
 
@@ -184,7 +186,14 @@
       tile.innerHTML = `
         ${starBadge}
         <span class="tile-swatch ${color.isWhite ? 'is-white' : ''}" style="background-color: ${color.hex}">
-          <span class="tile-mini-preview">${ART.getObject(color.examples[0].id)}</span>
+          <span class="pal-sparkle one" aria-hidden="true">✦</span>
+          <span class="pal-sparkle two" aria-hidden="true">✧</span>
+          <span class="pal-face" aria-hidden="true">
+            <span class="pal-eye"></span><span class="pal-eye"></span>
+            <span class="pal-cheek left"></span><span class="pal-cheek right"></span>
+            <span class="pal-smile"></span>
+          </span>
+          <span class="tile-mini-preview" aria-hidden="true">${ART.getObject(({red:'ladybug', orange:'pumpkin', purple:'butterfly', black:'penguin', white:'snowman'})[color.id] || color.examples[0].id)}</span>
         </span>
         <span class="tile-name">${color.name}</span>
       `;
